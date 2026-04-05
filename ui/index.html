@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockBlast Visual Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <h1>BlockBlast Visual Console</h1>
+      <p>8x8 棋盤、每回合 3 塊、旋轉由系統隨機決定。</p>
+    </header>
+
+    <section class="layout">
+      <article class="panel board-panel">
+        <div class="panel-head">
+          <h2>Board</h2>
+          <div class="score-box">Score <strong id="scoreValue">0</strong></div>
+        </div>
+        <div id="boardGrid" class="board-grid" aria-label="8x8 board"></div>
+      </article>
+
+      <aside class="panel control-panel">
+        <div class="panel-head">
+          <h2>Turn Blocks</h2>
+          <button id="newTurnBtn" class="ghost-btn">New Turn</button>
+          <button id="restartBtn" class="ghost-btn" hidden>Restart</button>
+        </div>
+
+        <div id="choices" class="choices"></div>
+
+        <form id="placeForm" class="place-form">
+          <label>
+            Block
+            <input id="choiceInput" type="number" min="1" max="3" value="1" required />
+          </label>
+          <label>
+            X
+            <input id="xInput" type="number" min="0" max="7" value="0" required />
+          </label>
+          <label>
+            Y
+            <input id="yInput" type="number" min="0" max="7" value="0" required />
+          </label>
+          <button type="submit" class="accent-btn">Place</button>
+        </form>
+
+        <div class="mode-box">
+          <h3>Adapter Mode</h3>
+          <select id="modeSelect">
+            <option value="local">Local (JS Engine)</option>
+            <option value="http" selected>HTTP Tool Bridge</option>
+          </select>
+          <input id="apiBaseInput" type="text" value="/api" placeholder="API Base" />
+          <p class="hint">HTTP 模式會呼叫 <code>/state</code>, <code>/new-turn</code>, <code>/place</code>，可接你的 C++/Python/Node 工具。</p>
+        </div>
+
+        <pre id="statusBox" class="status-box">Ready.</pre>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./adapters/local-engine-adapter.js"></script>
+  <script src="./adapters/http-tool-bridge-adapter.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
